@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Odina, senga sovgʻa 🎁</title>
+<meta name="claude:search" content="Telefonda ochiladigan romantik syurpriz sahifa. Sovgʻa qutisini bosganda yuraklar yogʻiladi, sevgi xabarlari birin-ketin chiqadi va oxirida 'Meni sevasanmi?' savoli beriladi. Toʻq pushti-binafsha rangli, sevgililar uchun interaktiv tabrik.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#2a0a3d;--bg2:#7a1f5c;--tx:#fff;--ac:#ff4d8d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg1:#1a0626;--bg2:#5c1448}}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--tx);font-family:Georgia,'Times New Roman',serif;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-tap-highlight-color:transparent;user-select:none}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .8s}
+.stage.on{opacity:1;pointer-events:auto}
+.gift{font-size:110px;animation:pulse 1.4s infinite;cursor:pointer;filter:drop-shadow(0 0 30px #ff4d8d)}
+@keyframes pulse{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}
+h1{font-size:28px;margin:10px 0}
+.hint{opacity:.7;font-size:15px;margin-top:14px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+#msg{font-size:26px;line-height:1.45;max-width:320px;min-height:150px;display:flex;align-items:center;justify-content:center;transition:opacity .5s,transform .5s}
+#msg.out{opacity:0;transform:translateY(12px)}
+.btns{display:flex;gap:18px;margin-top:34px;position:relative;height:60px;width:100%;justify-content:center}
+button{font:inherit;font-size:20px;border:0;border-radius:30px;padding:14px 32px;color:#fff;background:var(--ac);box-shadow:0 6px 24px rgba(255,77,141,.5)}
+button.no{background:#6b5a78;box-shadow:none}
+#yes-btn{animation:pulse2 1s infinite}
+@keyframes pulse2{50%{transform:scale(1.1)}}
+.p{position:fixed;pointer-events:none;z-index:9;animation:fly 1.6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.f{position:fixed;top:-40px;pointer-events:none;z-index:1;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.big{font-size:80px;animation:pulse 1s infinite}
+</style>
+</head>
+<body>
+<div class="stage on" id="s1">
+  <div class="gift" id="gift">🎁</div>
+  <h1>Odina, senga sovgʻa bor…</h1>
+  <div class="hint">Ochish uchun bos 👆</div>
+</div>
+<div class="stage" id="s2">
+  <div id="msg"></div>
+  <div class="hint">davom etish uchun bos 💗</div>
+</div>
+<div class="stage" id="s3">
+  <div id="q" style="font-size:28px;line-height:1.4;max-width:320px">Odina, senga bitta savolim bor…<br><br>Meni sevasanmi? 💍</div>
+  <div class="btns" id="btns">
+    <button id="yes-btn">Ha ❤️</button>
+    <button class="no" id="no-btn">Yoʻq</button>
+  </div>
+</div>
+<div class="stage" id="s4">
+  <div class="big">💖</div>
+  <h1 style="font-size:32px;line-height:1.3">Bilardim! 🥰</h1>
+  <p style="font-size:21px;max-width:300px;line-height:1.5">Men ham seni juda-juda sevaman.<br>Sen mening eng katta baxtimsan. Doim yoningdaman. ❤️</p>
+</div>
+<script>
+var msgs=["Salom, Odina 💖","Bu sahifa faqat sen uchun yaratildi.","Sen hayotimga kirib kelgandan beri har kun bayramga aylandi 🌹","Sening tabassuming — mening eng sevimli manzaram ✨","Sen bilan hatto oddiy kunlar ham sehrli 🌙","Shuning uchun senga bir narsa aytmoqchiman…"];
+var i=0,stage=1;
+var hearts=["❤️","💖","💗","💕","🌹","✨"];
+function show(n){document.querySelectorAll('.stage').forEach(function(e){e.classList.remove('on')});document.getElementById('s'+n).classList.add('on');stage=n}
+function burst(x,y,n){for(var k=0;k<n;k++){var e=document.createElement('div');e.className='p';e.textContent=hearts[Math.floor(Math.random()*hearts.length)];e.style.left=x+'px';e.style.top=y+'px';e.style.fontSize=(16+Math.random()*26)+'px';var a=Math.random()*6.28,d=80+Math.random()*220;e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(e);setTimeout(function(el){el.remove()},1700,e)}}
+function rain(){var e=document.createElement('div');e.className='f';e.textContent=hearts[Math.floor(Math.random()*hearts.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*24)+'px';e.style.animationDuration=(4+Math.random()*4)+'s';e.style.opacity=.7;document.body.appendChild(e);setTimeout(function(){e.remove()},8500)}
+setInterval(rain,500);
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+document.getElementById('gift').addEventListener('click',function(ev){burst(ev.clientX,ev.clientY,40);vib(80);setTimeout(function(){show(2);next()},700)});
+var m=document.getElementById('msg');
+function next(){if(i>=msgs.length){show(3);return}m.classList.add('out');setTimeout(function(){m.textContent=msgs[i++];m.classList.remove('out')},350)}
+document.getElementById('s2').addEventListener('click',function(ev){if(stage!==2)return;burst(ev.clientX,ev.clientY,12);vib(20);next()});
+var no=document.getElementById('no-btn');
+function dodge(ev){if(ev)ev.preventDefault();no.style.position='fixed';no.style.left=(10+Math.random()*(innerWidth-120))+'px';no.style.top=(10+Math.random()*(innerHeight-80))+'px';vib(15)}
+no.addEventListener('touchstart',dodge);no.addEventListener('mouseover',dodge);no.addEventListener('click',dodge);
+document.getElementById('yes-btn').addEventListener('click',function(ev){burst(ev.clientX,ev.clientY,60);vib([100,50,100,50,200]);show(4);var c=0;var t=setInterval(function(){burst(Math.random()*innerWidth,Math.random()*innerHeight*0.7,30);if(++c>8)clearInterval(t)},450);setInterval(rain,120)});
+</script>
+</body>
+</html>
